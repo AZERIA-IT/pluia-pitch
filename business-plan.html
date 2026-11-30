@@ -1,0 +1,78 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLU IA — Azeria IT — Business plan</title>
+<style>
+@page{size:A4;margin:13mm 15mm}
+*{box-sizing:border-box}
+body{font-family:Inter,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;color:#1B2333;line-height:1.5;font-size:10.3pt;max-width:820px;margin:0 auto;padding:28px}
+header{border-bottom:4px solid #7C5CFF;padding-bottom:12px;margin-bottom:6px}
+h1{font-size:28pt;margin:0;letter-spacing:-.02em}h1 span{color:#7C5CFF}
+.sub{color:#5B6783;font-size:11pt}
+h2{font-size:13pt;margin:14px 0 4px;color:#3B2BA8;break-after:avoid}
+p{margin:6px 0}ul{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.kp div{background:#F3F1FF;border-radius:10px;padding:10px 12px}.kp b{display:block;font-size:19pt;color:#3B2BA8}.kp span{font-size:9.5pt;color:#5B6783}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:10.5pt}th,td{border:1px solid #D9DCE8;padding:6px 9px;text-align:left}th{background:#F3F1FF}
+.note{font-size:9.5pt;color:#5B6783}
+.box{border-left:4px solid #00A5C8;background:#EEF9FC;padding:8px 12px;margin:10px 0;break-inside:avoid}
+
+</style></head><body>
+<header><h1>PLU <span>IA</span> — Business plan</h1><div class="sub">Azeria IT · SASU, Paris · SIREN 989609664 · Mohamed Abdelouahed, fondateur · novembre 2026 · <b>pluia.fr</b></div></header>
+
+<section><h2>1. Résumé</h2>
+<p>PLU IA est un service en ligne qui lit le règlement d’urbanisme d’une parcelle et restitue les règles applicables — hauteur, emprise, reculs, pleine terre — <b>chacune avec son article et sa page du document officiel</b>. Il s’adresse aux professionnels qui traitent des dossiers fonciers et d’urbanisme (architectes, géomètres, bureaux d’études, aménageurs, promoteurs) et aux collectivités. Le produit est en production depuis 2025 ; l’entreprise est autofinancée, sans levée de fonds.</p>
+<div class="kp"><div><b>1 168</b><span>inscrits</span></div><div><b>349</b><span>actifs sur 30 jours</span></div><div><b>533</b><span>communes analysées</span></div><div><b>0 €</b><span>levé, autofinancé</span></div></div>
+<p class="note">Base de production au 23 novembre 2026, comptes internes et de test exclus.</p></section>
+
+<section><h2>2. Entreprise et équipe</h2>
+<p>AZERIA IT, SASU créée le 16 juillet 2025, siège à Paris. Mohamed Abdelouahed, fondateur et seul membre de l’équipe permanente, conçoit et opère toute la chaîne : ingestion des documents, recherche, agents, infrastructure. Il est par ailleurs tech lead d’une plateforme RAG on-premise en production (Mistral Small quantifié sur GPU locaux, OCR/VLM, reranking) et a une formation en systèmes d’information, spécialité cybersécurité (master, 2024). Azeria IT exerce aussi une activité de conseil informatique : les projections ci-dessous concernent PLU IA seul.</p></section>
+
+<section><h2>3. Problème et marché</h2>
+<p>Chaque commune a son PLU, avec ses zones, ses secteurs et ses versions successives. Les professionnels cherchent à la main, dossier après dossier, la règle qui s’applique à une parcelle, puis recoupent leurs sources. Le temps passé est important et les erreurs coûtent cher : un dossier déposé sur une mauvaise lecture est refusé ou contesté.</p>
+<p>Le marché est concurrentiel : prestataires spécialisés, outils de données de zonage, recherche manuelle et assistants généralistes. Notre différence est la <b>preuve</b> : chaque valeur renvoie au règlement officiel, à la page citée.</p></section>
+
+<section><h2>4. Solution</h2>
+<ul><li><b>Localiser</b> : adresse → parcelle → zone, depuis les sources officielles (Géoportail de l’Urbanisme, cadastre IGN, Base Adresse Nationale, Géorisques).</li>
+<li><b>Lire</b> : un agent lit le règlement en vigueur et extrait les valeurs applicables avec leurs conditions ; recherche plein texte et vectorielle filtrée par zone.</li>
+<li><b>Prouver</b> : article et page cités, rapport PDF joint au dossier. Ce qui dépend du projet est signalé, pas comblé.</li></ul>
+<div class="box"><b>Positionnement.</b> PLU IA fournit une première préconformité sourcée, à vérifier par un professionnel. Ce n’est pas une décision administrative.</div>
+<p>Hébergement en France chez OVHcloud (Gravelines) ; modèle de langage par défaut : Mistral.</p></section>
+
+<section><h2>5. Traction (23 novembre 2026)</h2>
+<ul><li>1 168 inscrits ; croissance mensuelle : 103 en avril, 104 en septembre, 183 en octobre, 475 en novembre (au 23).</li>
+<li>349 utilisateurs actifs sur 30 jours ; 717 analyses de parcelles sur 533 communes ; 461 questions posées à l’agent.</li>
+<li>Deux mairies ont accepté de tester le produit.</li>
+<li>Revenus à ce jour : des paiements ponctuels de quelques utilisateurs professionnels, sans revenu récurrent significatif. L’enjeu des douze prochains mois est de transformer l’usage en abonnements.</li></ul></section>
+
+<section><h2>6. Offre et modèle économique</h2>
+<table><tr><th>Offre</th><th>Prix</th><th>Cible</th></tr>
+<tr><td>Gratuit</td><td>0 €</td><td>découverte du produit</td></tr>
+<tr><td>Pro</td><td>20 € HT / mois</td><td>professionnels indépendants</td></tr>
+<tr><td>Max</td><td>100 € HT / mois</td><td>usage intensif</td></tr>
+<tr><td>Max+</td><td>200 € HT / mois</td><td>équipes et gros volumes</td></tr>
+<tr><td>Collectivités et entreprises</td><td>sur devis, à partir de 250 € HT / utilisateur / mois</td><td>mairies, intercommunalités, structures</td></tr></table>
+<p>Deux flux : un <b>self-serve</b> pour les professionnels, et des <b>licences équipes / collectivités</b> vendues après démonstration sur une parcelle connue du client.</p></section>
+
+<section><h2>7. Acquisition</h2>
+<ul><li>Prise de contact ciblée auprès des professionnels et des collectivités, démonstration sur un cas réel du client, puis proposition écrite.</li>
+<li>Exemple public consultable : pluia.fr/demo (Carpentras, zone UD).</li>
+<li>Priorité aux segments qui achètent seuls (cabinets d’architecture) et aux dossiers à enjeu foncier élevé (aménageurs, promoteurs).</li>
+<li>Mesure systématique de l’activation, de la réutilisation et de la rétention avant d’augmenter les dépenses d’acquisition.</li></ul>
+<p><b>Objectifs à 90 jours :</b> 3 collectivités payantes, 10 comptes professionnels payants, 3 propositions écrites envoyées.</p></section>
+
+<section><h2>8. Hypothèses financières (scénarios illustratifs)</h2>
+<p class="note">Ce ne sont ni des prévisions comptables ni des résultats. Aucun des contrats correspondants n’est signé. Périmètre : PLU IA seul, sur 12 mois.</p>
+<table><tr><th>Scénario</th><th>Calcul</th><th>Revenu annuel HT</th></tr>
+<tr><td>A — collectivités / équipes</td><td>12 comptes × 250 € × 12 mois</td><td>36 000 €</td></tr>
+<tr><td>B — self-serve professionnels</td><td>20 comptes × 100 € × 12 mois</td><td>24 000 €</td></tr></table>
+<p>Ces scénarios supposent des clients payants dès le premier mois et sans résiliation ; une acquisition progressive ou du churn réduirait le résultat.</p>
+<p><b>Charges.</b> Hébergement OVHcloud d’environ 100 € par mois, couvert pendant 12 mois par les 10 000 € de crédits du programme OVHcloud Startup. Les coûts d’API de modèles, d’acquisition, de support et de rémunération ne sont pas chiffrés ici : aucun bénéfice ni trésorerie n’est donc déduit de ces scénarios.</p></section>
+
+<section><h2>9. Financement et accompagnement</h2>
+<p>0 € levé ; l’entreprise est autofinancée. Elle est accompagnée par des programmes startups : OVHcloud Startup (10 000 € de crédits cloud sur 12 mois), NVIDIA Inception, Claude for Startups, Langfuse Startup (−50 % pendant 12 mois) et Microsoft Next AI Hub. Ces programmes ne constituent ni un financement en capital ni un partenariat commercial. Des candidatures sont en cours (ElevenLabs Grants, Scaleway, Antler), sans réponse à ce jour.</p></section>
+
+<section><h2>10. Risques et limites</h2>
+<ul><li><b>Exactitude</b> : une règle mal interprétée ou un document obsolète. Réponse : sources officielles uniquement, citation systématique, signalement de ce qui est incomplet, vérification humaine.</li>
+<li><b>Acquisition et fidélisation</b> non démontrées à grande échelle : mesure des cohortes avant extrapolation.</li>
+<li><b>Dépendance à une personne</b> : un seul fondateur à ce jour.</li>
+<li><b>Concurrence</b> : des acteurs spécialisés couvrent déjà une partie du besoin.</li></ul></section>
+</body></html>
