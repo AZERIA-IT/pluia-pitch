@@ -1,0 +1,44 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>PLU IA — Mémo technique</title>
+<style>@page{size:A4;margin:13mm 15mm}*{box-sizing:border-box}
+body{font-family:Inter,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;color:#1B2333;line-height:1.46;font-size:10.2pt;max-width:820px;margin:0 auto;padding:26px}
+header{border-bottom:4px solid #7C5CFF;padding-bottom:10px}h1{font-size:23pt;margin:0}h1 span{color:#7C5CFF}.sub{color:#5B6783;font-size:10pt}
+h2{font-size:12.5pt;margin:15px 0 4px;color:#3B2BA8;break-after:avoid}p{margin:5px 0}ul{margin:5px 0 5px 20px;padding:0}li{margin:2px 0}
+table{width:100%;border-collapse:collapse;margin:7px 0;font-size:9.6pt}th,td{border:1px solid #D9DCE8;padding:5px 8px;text-align:left;vertical-align:top}th{background:#F3F1FF}
+.box{border-left:4px solid #00A5C8;background:#EEF9FC;padding:7px 11px;margin:9px 0;break-inside:avoid}.note{font-size:9pt;color:#5B6783}</style></head><body>
+<header><h1>PLU <span>IA</span> — Mémo technique</h1><div class="sub">IA—ction saison 2 · Azeria IT, SASU, SIREN 989609664 · Mohamed Abdelouahed, fondateur · décembre 2026</div></header>
+
+<h2>1. Descriptif du projet et caractère innovant</h2>
+<p><b>Le projet.</b> PLU IA lit le règlement d’urbanisme applicable à une parcelle et restitue les règles (hauteur, emprise, reculs, pleine terre, stationnement) <b>chacune accompagnée de son article et de sa page dans le document officiel</b>. Il s’adresse aux professionnels du foncier et de la construction et aux collectivités. Le produit est en production depuis 2025 (1 168 inscrits, 349 actifs sur 30 jours, 533 communes analysées au 23 novembre 2026).</p>
+<p><b>Architecture en production.</b> Localisation adresse → parcelle → zone depuis les sources publiques (Géoportail de l’Urbanisme, cadastre IGN, Base Adresse Nationale, Géorisques) ; ingestion des règlements PDF avec OCR/VLM selon la qualité du document ; découpage et indexation (PostgreSQL/pgvector, recherche plein texte et vectorielle filtrée par commune, zone et version) ; reranking ; agent de lecture qui génère avec citation obligatoire. Stack : Python/FastAPI, React, PostgreSQL, Redis, Docker, GitHub Actions ; Mistral pour la génération.</p>
+<p><b>Ce qui est innovant.</b> Le problème n’est pas de « résumer un PLU » mais de ne pas se tromper de règle : bonne commune, bonne zone, bonne version, bonne exception. Trois choix de conception y répondent :</p>
+<ul><li><b>citation obligatoire</b> : une valeur sans article ni page n’est pas affichée ;</li>
+<li><b>abstention</b> : quand le règlement ne tranche pas ou dépend du projet, l’outil le signale au lieu de combler ;</li>
+<li><b>filtrage par contexte réglementaire</b> avant toute génération, pour limiter les mélanges entre communes, zones et versions.</li></ul>
+<div class="box"><b>Positionnement honnête.</b> Il s’agit d’une ingénierie rigoureuse de recherche documentaire sur un corpus réglementaire hétérogène, pas d’une technologie propriétaire ni d’un modèle entraîné par nos soins. L’innovation visée par ce dossier est l’<b>évaluation et l’hébergement souverain</b> décrits ci-dessous. PLU IA fournit une première préconformité sourcée, à vérifier par un professionnel ; ce n’est pas une décision administrative.</div>
+<p><b>Maturité.</b> Le produit est utilisé en conditions réelles par des professionnels. Le volet d’exploitation d’un modèle ouvert hébergé en France, objet de la demande, est au stade du plan d’expérimentation : il n’a pas encore été mesuré.</p>
+
+<h2>2. Besoin en puissance de calcul et de stockage</h2>
+<p><b>Situation actuelle.</b> Hébergement chez OVHcloud en France (environ 100 € par mois), sans GPU dédié ; la génération passe par l’API Mistral ; l’OCR/VLM et les embeddings sont consommés à l’indexation. Les volumes de stockage seront inventoriés lors de la phase 0 ci-dessous.</p>
+<p><b>Objet de la demande.</b> Mesurer, sur un jeu de cas vérifiés, si un modèle ouvert hébergé en France atteint la qualité de citation nécessaire, puis l’exploiter pour deux usages : indexer davantage de communes, et proposer aux collectivités une option où aucune donnée ne quitte le territoire.</p>
+<table><tr><th>Phase</th><th>Contenu</th><th>Calcul</th></tr>
+<tr><td>0 — Inventaire</td><td>mesurer le corpus (nombre de documents, pages, volume), construire un jeu de cas vérifiés</td><td>aucun GPU</td></tr>
+<tr><td>1 — Évaluation</td><td>comparer plusieurs modèles ouverts, embeddings et rerankers : exactitude des citations, taux d’abstention justifiée, latence, coût</td><td>campagnes GPU courtes et reproductibles ; <i>hypothèse de travail</i> : un GPU de 24 à 48 Go de VRAM</td></tr>
+<tr><td>2 — Indexation à l’échelle</td><td>OCR/VLM, embeddings et reranking sur de nouvelles communes</td><td>traitement par lots, hors ligne</td></tr>
+<tr><td>3 — Inférence</td><td>service du modèle retenu, pour les collectivités qui l’exigent</td><td>un GPU en continu, à confirmer par la phase 1</td></tr></table>
+<p class="note">Aucun volume d’heures GPU n’est annoncé ici : il sera fixé à l’issue des phases 0 et 1, que nous chiffrerons dans le tableau des besoins de calcul avant toute consommation.</p>
+<p><b>Stockage.</b> Corpus de documents publics (PDF de règlements), index vectoriels et textes extraits, sauvegardés en France ; données de compte séparées du corpus. Les données des utilisateurs ne servent à aucun entraînement.</p>
+
+<h2>3. Souveraineté, autonomie numérique stratégique et transition écologique</h2>
+<p><b>Souveraineté et autonomie.</b></p>
+<ul><li><b>Données</b> : le corpus est constitué de données publiques françaises ; il est hébergé en France (OVHcloud).</li>
+<li><b>Modèles</b> : modèle de langage par défaut européen (Mistral). L’objectif du projet est de rendre l’inférence possible sur un modèle ouvert hébergé en France, pour ne plus dépendre d’une API extérieure.</li>
+<li><b>Collectivités</b> : une option « aucune donnée ne quitte le territoire », pour les mairies et intercommunalités qui l’exigent.</li>
+<li><b>Réversibilité</b> : composants open source (PostgreSQL/pgvector, Python, React), sans verrou propriétaire sur l’index ni les documents.</li></ul>
+<p><b>Transition écologique.</b></p>
+<ul><li><b>Sobriété par conception</b> : la recherche filtrée par commune et par zone ne fait lire au modèle que les passages utiles ; un seul document ne sert pas à tout charger dans le contexte.</li>
+<li><b>Calcul lourd hors ligne et mutualisé</b> : l’indexation est faite une fois par document puis réutilisée pour tous les utilisateurs, au lieu d’être refaite à chaque requête.</li>
+<li><b>Hébergement en France</b>, dont l’électricité est peu carbonée.</li>
+<li><b>Modèle adapté plutôt que le plus grand</b> : la campagne d’évaluation inclut l’énergie et le coût par requête parmi ses critères, pour retenir le plus petit modèle qui tient la qualité exigée.</li>
+<li><b>Effet d’usage</b> : moins de recherches manuelles et de dossiers refusés pour une mauvaise lecture du règlement.</li></ul>
+<p class="note">Aucune mesure d’empreinte carbone n’a été réalisée à ce jour ; elle fera partie des indicateurs de la phase 1.</p>
+</body></html>
